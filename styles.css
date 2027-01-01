@@ -798,9 +798,205 @@ button {
   font-size: 0.92rem;
 }
 
+.cert-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.cert-action-btn {
+  padding: 10px 20px;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+}
+
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Section 5.7: About & Compliance Credentials
+   ========================================================================== */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-lead {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-dark-muted);
+  margin-bottom: 32px;
+}
+
+.about-lead strong {
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.timeline-list {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+  border-left: 1px solid rgba(184, 146, 90, 0.45);
+  padding-left: 24px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  border: 2px solid var(--bg-ivory);
+  border-radius: 50%;
+}
+
+.timeline-year {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.timeline-item h4 {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.timeline-item p {
+  font-size: 0.9rem;
+  color: var(--text-dark-muted);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.trust-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  padding: 28px 24px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.trust-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 32px rgba(28, 30, 33, 0.06);
+}
+
+.trust-icon {
+  font-size: 1.35rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.trust-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.trust-card p {
+  font-size: 0.86rem;
+  color: var(--text-dark-muted);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Section 5.8: Journal & Insights
+   ========================================================================== */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.journal-card {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-dark);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.journal-card:hover,
+.journal-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  outline: none;
+}
+
+.journal-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 0.78rem;
+}
+
+.journal-tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(184, 146, 90, 0.45);
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+
+.journal-date {
+  color: var(--text-light-muted);
+}
+
+.journal-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.journal-card p {
+  font-size: 0.9rem;
+  color: var(--text-light-muted);
+  line-height: 1.75;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.journal-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-dark);
+  font-size: 0.84rem;
+  color: var(--gold-light);
 }
 
 /* ==========================================================================
@@ -918,6 +1114,96 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--text-light-muted);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--gold-light);
+}
+
+/* Article Reading Modal */
+.article-modal-card {
+  background: var(--bg-dark-elevated);
+  border: 1px solid rgba(184, 146, 90, 0.45);
+  max-width: 720px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 40px 38px;
+  position: relative;
+}
+
+.article-modal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 36px;
+  margin-bottom: 14px;
+}
+
+.article-modal-meta .eyebrow {
+  margin-bottom: 0;
+}
+
+.article-modal-date {
+  font-size: 0.82rem;
+  color: var(--text-light-muted);
+}
+
+.article-modal-card h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+
+.article-modal-body {
+  display: grid;
+  gap: 16px;
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: rgba(244, 241, 234, 0.86);
+  padding-top: 20px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.article-modal-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-dark);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ==========================================================================
@@ -1116,10 +1402,12 @@ button {
    ========================================================================== */
 @media (max-width: 960px) {
   .chain-grid,
-  .gallery-grid {
+  .gallery-grid,
+  .journal-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .split-layout,
+  .about-layout,
   .contact-grid,
   .modal-card,
   .cert-card {
@@ -1232,9 +1520,21 @@ button {
 
   .chain-grid,
   .gallery-grid,
+  .journal-grid,
+  .trust-grid,
   .form-row {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .cert-actions .cert-action-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .article-modal-card {
+    padding: 28px 20px;
+    max-height: 88vh;
   }
 
   .chain-card {
@@ -1384,6 +1684,10 @@ button {
     line-height: 1.2;
   }
 
+  .mobile-bar-item.active:not(.mobile-bar-cta) {
+    color: var(--gold-light);
+  }
+
   .mobile-bar-cta {
     background: var(--gold);
     color: var(--bg-dark);
@@ -1398,5 +1702,66 @@ button {
 
   .footer-inner {
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (Electronic Traceability Certificate Only)
+   ========================================================================== */
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  body > *:not(#verify) {
+    display: none !important;
+  }
+
+  #verify {
+    background: #fff !important;
+    border: none !important;
+    padding: 20px 0 !important;
+  }
+
+  #verify .verify-header,
+  #verify .verify-search,
+  #verify .verify-samples,
+  .cert-actions {
+    display: none !important;
+  }
+
+  .verify-box {
+    max-width: 100% !important;
+  }
+
+  .verify-result {
+    margin-top: 0 !important;
+  }
+
+  .cert-card {
+    background: #fff !important;
+    color: #1c1e21 !important;
+    border: 2px solid #b8925a !important;
+    grid-template-columns: 240px 1fr !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .cert-status {
+    color: #1e6b52 !important;
+  }
+
+  .cert-body h3,
+  .cert-meta-item strong {
+    color: #111 !important;
+  }
+
+  .cert-meta-item span {
+    color: #555 !important;
+  }
+
+  .cert-meta-grid {
+    border-top-color: #d8d3c8 !important;
   }
 }
