@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#111315"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#b8925a" stroke-width="2.5"/>
+  <rect x="9" y="9" width="46" height="46" fill="none" stroke="#b8925a" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="22" fill="#d1ae77" letter-spacing="2">鑫浩</text>
+</svg>
