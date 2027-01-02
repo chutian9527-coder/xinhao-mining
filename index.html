@@ -34,6 +34,7 @@
         <li><a href="#collections">精品鉴赏</a></li>
         <li><a href="#verify">证书查询</a></li>
         <li><a href="#about">关于鑫浩</a></li>
+        <li><a href="#news">新闻中心</a></li>
         <li><a href="#contact">品鉴中心</a></li>
       </ul>
 
@@ -64,6 +65,7 @@
       <a href="#verify">证书查询</a>
       <a href="#about">关于鑫浩</a>
       <a href="#journal">玉道资讯</a>
+      <a href="#news">新闻中心</a>
       <a href="#contact">品鉴中心</a>
     </nav>
     <div class="mobile-drawer-footer">
@@ -72,24 +74,37 @@
     </div>
   </aside>
 
-  <!-- 首屏 Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
+  <!-- 首屏 Hero 轮播 -->
+  <section class="hero" id="hero" aria-label="首页轮播展示">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background-image: url('assets/hero-kunlun.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/hero-jade-vein.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/hero-gallery.jpg');"></div>
+    </div>
     <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="hero-tag">XINJIANG HETIAN JADE · 昆仑玉脉</div>
-      <h1 class="hero-title">源自昆仑 · 匠心传世</h1>
-      <p class="hero-subtitle">
+
+    <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="上一张">‹</button>
+    <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="下一张">›</button>
+
+    <div class="hero-content" id="heroContent">
+      <div class="hero-tag" id="heroTag">XINJIANG HETIAN JADE · 昆仑玉脉</div>
+      <h1 class="hero-title" id="heroTitle">源自昆仑 · 匠心传世</h1>
+      <p class="hero-subtitle" id="heroSubtitle">
         新疆和田玉自有矿源合规开采 · 国家级大师精雕琢磨 · 一物一证保真直售
       </p>
       <div class="hero-actions">
-        <a href="#collections" class="btn-primary">鉴赏传世玉器</a>
-        <a href="#origin" class="btn-outline">探索昆仑矿源</a>
+        <a href="#collections" class="btn-primary" id="heroPrimaryBtn">鉴赏传世玉器</a>
+        <a href="#origin" class="btn-outline" id="heroSecondaryBtn">探索昆仑矿源</a>
       </div>
     </div>
-    <div class="scroll-hint">
-      <span>SCROLL</span>
-      <div class="scroll-line"></div>
+
+    <div class="hero-controls">
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="轮播图切换">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="第 1 张" aria-selected="true"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="第 2 张" aria-selected="false"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="第 3 张" aria-selected="false"></button>
+      </div>
+      <span class="hero-counter" id="heroCounter">01 / 03</span>
     </div>
   </section>
 
@@ -217,6 +232,7 @@
         <div class="filter-bar">
           <button class="filter-btn active" data-filter="all">全部臻品</button>
           <button class="filter-btn" data-filter="white">羊脂白玉</button>
+          <button class="filter-btn" data-filter="colored">碧玉青花</button>
           <button class="filter-btn" data-filter="raw">原石收藏</button>
           <button class="filter-btn" data-filter="carving">大师精雕</button>
         </div>
@@ -255,7 +271,7 @@
           <span>示例编号（点击体验）：</span>
           <button type="button" class="sample-code" data-code="XH-2027-0108">XH-2027-0108</button>
           <button type="button" class="sample-code" data-code="XH-2027-0214">XH-2027-0214</button>
-          <button type="button" class="sample-code" data-code="XH-2027-0412">XH-2027-0412</button>
+          <button type="button" class="sample-code" data-code="XH-2027-0705">XH-2027-0705</button>
           <button type="button" class="sample-code" data-code="NGTC-XJ-202701089">NGTC-XJ-202701089</button>
         </div>
 
@@ -340,7 +356,7 @@
       <div class="section-header">
         <div>
           <div class="eyebrow">JOURNAL & INSIGHTS</div>
-          <h2 class="section-title">玉道专栏 · 品牌动态</h2>
+          <h2 class="section-title">玉道专栏 · 鉴赏百科</h2>
         </div>
         <p class="section-desc" style="color: var(--text-light-muted);">
           分享昆仑矿区一线纪实、新疆和田玉鉴赏科普与科学盘玩养护指南，与藏家共鉴东方玉文化之美。
@@ -349,6 +365,30 @@
 
       <div class="journal-grid" id="journalGrid">
         <noscript>请开启 JavaScript 以阅读玉道专栏文章。</noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻中心与企业动态 -->
+  <section class="section-ivory" id="news">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">NEWS & ANNOUNCEMENTS</div>
+          <h2 class="section-title">新闻中心 · 鑫浩动态</h2>
+        </div>
+
+        <div class="filter-bar news-filter-bar" role="tablist" aria-label="新闻分类筛选">
+          <button type="button" class="filter-btn news-filter-btn active" data-news-filter="all">全部新闻</button>
+          <button type="button" class="filter-btn news-filter-btn" data-news-filter="company">企业动态</button>
+          <button type="button" class="filter-btn news-filter-btn" data-news-filter="mining">矿区要闻</button>
+          <button type="button" class="filter-btn news-filter-btn" data-news-filter="industry">行业资讯</button>
+          <button type="button" class="filter-btn news-filter-btn" data-news-filter="event">展会活动</button>
+        </div>
+      </div>
+
+      <div class="news-layout" id="newsLayout" aria-live="polite">
+        <noscript>请开启 JavaScript 以浏览鑫浩矿业新闻中心。</noscript>
       </div>
     </div>
   </section>
@@ -371,6 +411,16 @@
           <div class="showroom-item">
             <h4>贵宾品鉴热线 & 商务合作</h4>
             <p>400-888-XXXX · 每日 09:30 - 20:00（提前预约可安排专车接驳与资深相玉师陪同）</p>
+          </div>
+          <div class="mobile-qr-card">
+            <div class="mobile-qr-frame">
+              <img src="assets/site-qrcode.png" alt="手机扫码访问鑫浩矿业官网 xinhaokuangye.cn" width="112" height="112" />
+            </div>
+            <div class="mobile-qr-info">
+              <h4>手机扫码 · 掌上访问官网</h4>
+              <p>微信或手机浏览器扫一扫，随时随地鉴赏传世玉器与在线核验溯源证书。</p>
+              <span class="mobile-qr-url">https://xinhaokuangye.cn</span>
+            </div>
           </div>
         </div>
       </div>
@@ -424,6 +474,7 @@
         <a href="#verify">证书查询</a>
         <a href="#about">关于鑫浩</a>
         <a href="#journal">玉道资讯</a>
+        <a href="#news">新闻中心</a>
         <a href="#contact">品鉴中心</a>
       </nav>
       <div>合规采矿 · 非遗传承 · NGTC 权威溯源</div>
@@ -469,6 +520,52 @@
         <a href="#contact" class="btn-primary" id="articleModalCta">预约顾问深度交流</a>
       </div>
     </div>
+  </div>
+
+  <!-- 新闻详情弹窗 -->
+  <div class="modal-backdrop" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <div class="news-modal-card">
+      <button type="button" class="modal-close" id="newsModalClose" aria-label="关闭">&times;</button>
+      <div class="news-modal-hero">
+        <img id="newsModalImg" src="" alt="" />
+        <span class="jade-badge" id="newsModalCategory">企业动态</span>
+      </div>
+      <div class="news-modal-content">
+        <div class="news-modal-meta">
+          <span id="newsModalDate">2027-01-02</span>
+          <span class="news-meta-divider">·</span>
+          <span id="newsModalSource">鑫浩矿业品牌部</span>
+        </div>
+        <h3 id="newsModalTitle">新闻标题</h3>
+        <div class="news-highlights" id="newsModalHighlights"></div>
+        <div class="news-modal-body" id="newsModalBody"></div>
+        <div class="news-modal-footer">
+          <div class="news-modal-nav">
+            <button type="button" class="btn-outline news-nav-btn" id="newsPrevBtn">← 上一篇</button>
+            <button type="button" class="btn-outline news-nav-btn" id="newsNextBtn">下一篇 →</button>
+          </div>
+          <div class="news-modal-actions">
+            <button type="button" class="btn-outline news-action-btn" id="copyNewsLinkBtn">复制新闻链接</button>
+            <button type="button" class="btn-primary news-action-btn" id="newsModalCta">预约顾问交流</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 桌面端右下角悬浮手机浏览码 -->
+  <div class="floating-qr-widget" id="floatingQrWidget">
+    <div class="floating-qr-popover" id="floatingQrPopover" role="dialog" aria-label="手机扫码查看网站">
+      <div class="floating-qr-img-wrap">
+        <img src="assets/site-qrcode.png" alt="手机扫码访问鑫浩矿业官网" width="156" height="156" />
+      </div>
+      <strong>手机扫码访问官网</strong>
+      <span>xinhaokuangye.cn</span>
+    </div>
+    <button type="button" class="floating-qr-toggle" id="floatingQrToggle" aria-expanded="false" aria-controls="floatingQrPopover">
+      <span class="floating-qr-icon">⊞</span>
+      <span>手机浏览码</span>
+    </button>
   </div>
 
   <!-- 手机端底部快捷导航栏 -->
