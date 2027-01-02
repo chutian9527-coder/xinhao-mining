@@ -237,10 +237,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalConsultBtn = document.getElementById("modalConsultBtn");
   const modalVerifyBtn = document.getElementById("modalVerifyBtn");
 
+  const buildImgStyle = (item) => {
+    const pos = `object-position: ${escapeHtml(item.imgPosition || "center center")};`;
+    const filter = item.imgFilter ? ` filter: ${escapeHtml(item.imgFilter)};` : "";
+    return `${pos}${filter}`;
+  };
+
   const openJadeModal = (item) => {
     if (!modal) return;
     modalImg.src = item.img;
     modalImg.alt = item.title;
+    modalImg.style.objectPosition = item.imgPosition || "center center";
+    modalImg.style.filter = item.imgFilter || "none";
     modalCategory.textContent = item.badge;
     modalTitle.textContent = item.title;
     modalDesc.textContent = item.desc;
@@ -270,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (item) => `
         <article class="jade-card" data-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看 ${escapeHtml(item.title)} 溯源详情">
           <div class="jade-card-img">
-            <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" style="object-position: ${escapeHtml(item.imgPosition || "center center")};" />
+            <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" style="${buildImgStyle(item)}" />
             <span class="jade-badge">${escapeHtml(item.badge)}</span>
           </div>
           <div class="jade-card-body">
@@ -301,12 +309,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderGallery("all");
 
-  const filterBtns = document.querySelectorAll(".filter-btn");
+  const filterBtns = document.querySelectorAll("#collections .filter-btn");
   filterBtns.forEach((btn) => {
+    const key = btn.dataset.filter;
+    const baseLabel = btn.dataset.label || btn.textContent.trim();
+    const count =
+      key === "all"
+        ? data.collections.length
+        : data.collections.filter((item) => item.category === key).length;
+    btn.innerHTML = `${escapeHtml(baseLabel)}<span class="filter-count">${count}</span>`;
+
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      renderGallery(btn.dataset.filter);
+      renderGallery(key);
     });
   });
 
@@ -363,7 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
       verifyResult.innerHTML = `
         <div class="cert-card">
           <div class="cert-media">
-            <img src="${escapeHtml(record.img)}" alt="${escapeHtml(record.title)}" style="object-position: ${escapeHtml(record.imgPosition || "center center")};" />
+            <img src="${escapeHtml(record.img)}" alt="${escapeHtml(record.title)}" style="${buildImgStyle(record)}" />
             <span class="cert-seal-badge">鑫浩矿业 · 保真溯源</span>
           </div>
           <div class="cert-body">
