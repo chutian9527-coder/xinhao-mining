@@ -271,7 +271,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const filtered =
       filter === "all"
         ? data.collections
-        : data.collections.filter((item) => item.category === filter);
+        : filter === "new"
+          ? data.collections.filter((item) => Boolean(item.isNew))
+          : data.collections.filter((item) => item.category === filter);
 
     galleryGrid.innerHTML = filtered
       .map(
@@ -280,6 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="jade-card-img">
             <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}" style="${buildImgStyle(item)}" />
             <span class="jade-badge">${escapeHtml(item.badge)}</span>
+            ${item.isNew ? '<span class="jade-new-tag">新品</span>' : ""}
           </div>
           <div class="jade-card-body">
             <h3>${escapeHtml(item.title)}</h3>
@@ -316,7 +319,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const count =
       key === "all"
         ? data.collections.length
-        : data.collections.filter((item) => item.category === key).length;
+        : key === "new"
+          ? data.collections.filter((item) => Boolean(item.isNew)).length
+          : data.collections.filter((item) => item.category === key).length;
     btn.innerHTML = `${escapeHtml(baseLabel)}<span class="filter-count">${count}</span>`;
 
     btn.addEventListener("click", () => {
