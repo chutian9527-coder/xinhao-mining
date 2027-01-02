@@ -906,6 +906,18 @@ button {
   border: 1px solid rgba(184, 146, 90, 0.4);
 }
 
+.jade-new-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 4px 10px;
+  background: var(--gold);
+  color: var(--bg-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
 .jade-card-body {
   padding: 24px;
 }
