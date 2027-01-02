@@ -849,6 +849,14 @@ button {
   border-color: var(--text-dark);
 }
 
+.filter-count {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.74rem;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
