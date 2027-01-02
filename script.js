@@ -4,7 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const data = window.XINHAO_DATA || {
     craftSteps: [],
     collections: [],
-    articles: []
+    articles: [],
+    news: []
   };
 
   // HTML escape helper to prevent XSS when echoing user-entered codes
@@ -21,7 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const drawerOpen = document.getElementById("mobileDrawer")?.classList.contains("open");
     const jadeModalOpen = document.getElementById("jadeModal")?.classList.contains("open");
     const articleModalOpen = document.getElementById("articleModal")?.classList.contains("open");
-    document.body.style.overflow = drawerOpen || jadeModalOpen || articleModalOpen ? "hidden" : "";
+    const newsModalOpen = document.getElementById("newsModal")?.classList.contains("open");
+    document.body.style.overflow = drawerOpen || jadeModalOpen || articleModalOpen || newsModalOpen ? "hidden" : "";
   };
 
   // 1. Header scroll state & Mobile Drawer
@@ -58,6 +60,149 @@ document.addEventListener("DOMContentLoaded", () => {
       link.addEventListener("click", () => setDrawerState(false));
     });
   }
+
+  // 1.5 Hero Carousel (auto-play, arrows, dots, hover pause, mobile swipe)
+  const heroSection = document.getElementById("hero");
+  const heroSlideEls = document.querySelectorAll(".hero-slide");
+  const heroDotEls = document.querySelectorAll(".hero-dot");
+  const heroPrev = document.getElementById("heroPrev");
+  const heroNext = document.getElementById("heroNext");
+  const heroContent = document.getElementById("heroContent");
+  const heroTag = document.getElementById("heroTag");
+  const heroTitle = document.getElementById("heroTitle");
+  const heroSubtitle = document.getElementById("heroSubtitle");
+  const heroPrimaryBtn = document.getElementById("heroPrimaryBtn");
+  const heroSecondaryBtn = document.getElementById("heroSecondaryBtn");
+  const heroCounter = document.getElementById("heroCounter");
+  const slidesData = data.heroSlides || [];
+
+  if (heroSlideEls.length > 1 && slidesData.length === heroSlideEls.length) {
+    let activeSlideIdx = 0;
+    let heroTimer = null;
+    let touchStartX = 0;
+
+    const formatSlideNum = (n) => String(n + 1).padStart(2, "0");
+
+    const goToSlide = (nextIdx, instant = false) => {
+      const total = slidesData.length;
+      activeSlideIdx = (nextIdx + total) % total;
+
+      heroSlideEls.forEach((el, i) => {
+        el.classList.toggle("active", i === activeSlideIdx);
+      });
+      heroDotEls.forEach((dot, i) => {
+        const isActive = i === activeSlideIdx;
+        dot.classList.toggle("active", isActive);
+        dot.setAttribute("aria-selected", String(isActive));
+      });
+      if (heroCounter) {
+        heroCounter.textContent = `${formatSlideNum(activeSlideIdx)} / ${formatSlideNum(total - 1)}`;
+      }
+
+      const slide = slidesData[activeSlideIdx];
+      const applyText = () => {
+        if (heroTag) heroTag.textContent = slide.tag;
+        if (heroTitle) heroTitle.textContent = slide.title;
+        if (heroSubtitle) heroSubtitle.textContent = slide.subtitle;
+        if (heroPrimaryBtn) {
+          heroPrimaryBtn.textContent = slide.primaryText;
+          heroPrimaryBtn.setAttribute("href", slide.primaryHref);
+        }
+        if (heroSecondaryBtn) {
+          heroSecondaryBtn.textContent = slide.secondaryText;
+          heroSecondaryBtn.setAttribute("href", slide.secondaryHref);
+        }
+      };
+
+      if (instant || !heroContent) {
+        applyText();
+      } else {
+        heroContent.classList.add("switching");
+        setTimeout(() => {
+          applyText();
+          heroContent.classList.remove("switching");
+        }, 200);
+      }
+    };
+
+    const startHeroAuto = () => {
+      stopHeroAuto();
+      heroTimer = setInterval(() => goToSlide(activeSlideIdx + 1), 5500);
+    };
+
+    const stopHeroAuto = () => {
+      if (heroTimer) {
+        clearInterval(heroTimer);
+        heroTimer = null;
+      }
+    };
+
+    if (heroPrev) {
+      heroPrev.addEventListener("click", () => {
+        goToSlide(activeSlideIdx - 1);
+        startHeroAuto();
+      });
+    }
+    if (heroNext) {
+      heroNext.addEventListener("click", () => {
+        goToSlide(activeSlideIdx + 1);
+        startHeroAuto();
+      });
+    }
+    heroDotEls.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide));
+        startHeroAuto();
+      });
+    });
+
+    if (heroSection) {
+      heroSection.addEventListener("mouseenter", stopHeroAuto);
+      heroSection.addEventListener("mouseleave", startHeroAuto);
+      heroSection.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+      heroSection.addEventListener(
+        "touchend",
+        (e) => {
+          const diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 48) {
+            goToSlide(diff < 0 ? activeSlideIdx + 1 : activeSlideIdx - 1);
+            startHeroAuto();
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    startHeroAuto();
+  }
+
+  // 1.6 Desktop Floating QR Widget toggle
+  const floatingQrWidget = document.getElementById("floatingQrWidget");
+  const floatingQrToggle = document.getElementById("floatingQrToggle");
+  const setQrWidgetOpen = (open) => {
+    if (!floatingQrWidget || !floatingQrToggle) return;
+    floatingQrWidget.classList.toggle("open", open);
+    floatingQrToggle.setAttribute("aria-expanded", String(open));
+  };
+
+  if (floatingQrToggle) {
+    floatingQrToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !floatingQrWidget.classList.contains("open");
+      setQrWidgetOpen(willOpen);
+    });
+  }
+  document.addEventListener("click", (e) => {
+    if (floatingQrWidget && !floatingQrWidget.contains(e.target)) {
+      setQrWidgetOpen(false);
+    }
+  });
 
   // 2. Craftsmanship process tabs
   const craftSteps = data.craftSteps;
@@ -375,12 +520,265 @@ document.addEventListener("DOMContentLoaded", () => {
     articleModalCta.addEventListener("click", () => closeArticleModal());
   }
 
-  // Global Escape key handler for drawer & both modals
+  // 5.5 News Center & Detail Modal (filter, featured+list, prev/next, share & ?news= deep link)
+  const newsLayout = document.getElementById("newsLayout");
+  const newsFilterBtns = document.querySelectorAll(".news-filter-btn");
+  const newsModal = document.getElementById("newsModal");
+  const newsModalClose = document.getElementById("newsModalClose");
+  const newsModalImg = document.getElementById("newsModalImg");
+  const newsModalCategory = document.getElementById("newsModalCategory");
+  const newsModalDate = document.getElementById("newsModalDate");
+  const newsModalSource = document.getElementById("newsModalSource");
+  const newsModalTitle = document.getElementById("newsModalTitle");
+  const newsModalHighlights = document.getElementById("newsModalHighlights");
+  const newsModalBody = document.getElementById("newsModalBody");
+  const newsPrevBtn = document.getElementById("newsPrevBtn");
+  const newsNextBtn = document.getElementById("newsNextBtn");
+  const copyNewsLinkBtn = document.getElementById("copyNewsLinkBtn");
+  const newsModalCta = document.getElementById("newsModalCta");
+
+  let activeNewsList = data.news.slice();
+  let currentNewsIndex = -1;
+  let copyNewsTimer = null;
+
+  const formatNewsDateParts = (dateStr) => {
+    const parts = String(dateStr || "").split("-");
+    if (parts.length === 3) {
+      return { ym: `${parts[0]}.${parts[1]}`, day: parts[2] };
+    }
+    return { ym: "", day: dateStr || "" };
+  };
+
+  const renderNewsModalContent = (item) => {
+    if (!newsModal || !item) return;
+    newsModalImg.src = item.img;
+    newsModalImg.alt = item.title;
+    newsModalImg.style.objectPosition = item.imgPosition || "center center";
+    newsModalCategory.textContent = item.categoryLabel;
+    newsModalDate.textContent = item.date;
+    newsModalSource.textContent = item.source;
+    newsModalTitle.textContent = item.title;
+
+    if (Array.isArray(item.highlights) && item.highlights.length > 0) {
+      newsModalHighlights.style.display = "block";
+      newsModalHighlights.innerHTML = `
+        <div class="news-highlights-title">核心要点</div>
+        <ul>${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+      `;
+    } else {
+      newsModalHighlights.style.display = "none";
+      newsModalHighlights.innerHTML = "";
+    }
+
+    newsModalBody.innerHTML = (item.content || [])
+      .map((para) => `<p>${escapeHtml(para)}</p>`)
+      .join("");
+
+    if (newsPrevBtn) newsPrevBtn.disabled = currentNewsIndex <= 0;
+    if (newsNextBtn) newsNextBtn.disabled = currentNewsIndex >= activeNewsList.length - 1;
+    if (copyNewsLinkBtn) copyNewsLinkBtn.textContent = "复制新闻链接";
+  };
+
+  const openNewsModal = (item, listContext) => {
+    if (!newsModal || !item) return;
+    if (Array.isArray(listContext) && listContext.length > 0) {
+      activeNewsList = listContext;
+    }
+    currentNewsIndex = activeNewsList.findIndex((n) => n.id === item.id);
+    if (currentNewsIndex === -1) {
+      activeNewsList = data.news.slice();
+      currentNewsIndex = activeNewsList.findIndex((n) => n.id === item.id);
+    }
+    renderNewsModalContent(item);
+    newsModal.classList.add("open");
+    newsModal.scrollTop = 0;
+    const modalCard = newsModal.querySelector(".news-modal-card");
+    if (modalCard) modalCard.scrollTop = 0;
+    syncBodyScrollLock();
+  };
+
+  const closeNewsModal = () => {
+    if (!newsModal) return;
+    newsModal.classList.remove("open");
+    syncBodyScrollLock();
+  };
+
+  const renderNews = (filter = "all") => {
+    if (!newsLayout) return;
+    const filtered =
+      filter === "all"
+        ? data.news.slice()
+        : data.news.filter((item) => item.category === filter);
+
+    activeNewsList = filtered;
+
+    if (filtered.length === 0) {
+      newsLayout.classList.remove("news-layout--single");
+      newsLayout.innerHTML = `<div class="news-empty">当前分类暂无新闻动态，敬请期待。</div>`;
+      return;
+    }
+
+    const featuredItem = filtered.find((item) => item.featured) || filtered[0];
+    const restItems = filtered.filter((item) => item.id !== featuredItem.id);
+    const orderedForModal = [featuredItem, ...restItems];
+
+    newsLayout.classList.toggle("news-layout--single", restItems.length === 0);
+
+    const featuredHtml = `
+      <article class="news-featured" data-news-id="${escapeHtml(featuredItem.id)}" tabindex="0" role="button" aria-label="阅读新闻：${escapeHtml(featuredItem.title)}">
+        <div class="news-featured-media">
+          <img src="${escapeHtml(featuredItem.img)}" alt="${escapeHtml(featuredItem.title)}" style="object-position: ${escapeHtml(featuredItem.imgPosition || "center center")};" />
+          <div class="news-featured-badges">
+            <span class="jade-badge">${escapeHtml(featuredItem.categoryLabel)}</span>
+            ${featuredItem.featured ? `<span class="news-top-badge">头条聚焦</span>` : ""}
+          </div>
+        </div>
+        <div class="news-featured-body">
+          <div class="news-meta-line">
+            <span>${escapeHtml(featuredItem.date)}</span>
+            <span>·</span>
+            <span>${escapeHtml(featuredItem.source)}</span>
+          </div>
+          <h3>${escapeHtml(featuredItem.title)}</h3>
+          <p>${escapeHtml(featuredItem.summary)}</p>
+          <div class="news-read-more">
+            <span>阅读详情</span>
+            <span>→</span>
+          </div>
+        </div>
+      </article>
+    `;
+
+    const listHtml =
+      restItems.length > 0
+        ? `
+      <div class="news-list">
+        ${restItems
+          .map((item) => {
+            const { ym, day } = formatNewsDateParts(item.date);
+            return `
+            <article class="news-item" data-news-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="阅读新闻：${escapeHtml(item.title)}">
+              <div class="news-item-date">
+                <span class="news-item-day">${escapeHtml(day)}</span>
+                <span class="news-item-ym">${escapeHtml(ym)}</span>
+              </div>
+              <div class="news-item-content">
+                <div class="news-item-meta">
+                  <span class="news-category-pill">${escapeHtml(item.categoryLabel)}</span>
+                  <span>${escapeHtml(item.source)}</span>
+                </div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.summary)}</p>
+              </div>
+              <span class="news-item-arrow" aria-hidden="true">→</span>
+            </article>
+          `;
+          })
+          .join("")}
+      </div>
+    `
+        : "";
+
+    newsLayout.innerHTML = featuredHtml + listHtml;
+
+    newsLayout.querySelectorAll("[data-news-id]").forEach((card) => {
+      const targetNews = orderedForModal.find((n) => n.id === card.dataset.newsId);
+      if (!targetNews) return;
+      card.addEventListener("click", () => openNewsModal(targetNews, orderedForModal));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openNewsModal(targetNews, orderedForModal);
+        }
+      });
+    });
+  };
+
+  renderNews("all");
+
+  newsFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      newsFilterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderNews(btn.dataset.newsFilter);
+    });
+  });
+
+  if (newsModalClose) newsModalClose.addEventListener("click", closeNewsModal);
+  if (newsModal) {
+    newsModal.addEventListener("click", (e) => {
+      if (e.target === newsModal) closeNewsModal();
+    });
+  }
+  if (newsPrevBtn) {
+    newsPrevBtn.addEventListener("click", () => {
+      if (currentNewsIndex > 0) {
+        currentNewsIndex -= 1;
+        renderNewsModalContent(activeNewsList[currentNewsIndex]);
+        const modalCard = newsModal?.querySelector(".news-modal-card");
+        if (modalCard) modalCard.scrollTop = 0;
+      }
+    });
+  }
+  if (newsNextBtn) {
+    newsNextBtn.addEventListener("click", () => {
+      if (currentNewsIndex >= 0 && currentNewsIndex < activeNewsList.length - 1) {
+        currentNewsIndex += 1;
+        renderNewsModalContent(activeNewsList[currentNewsIndex]);
+        const modalCard = newsModal?.querySelector(".news-modal-card");
+        if (modalCard) modalCard.scrollTop = 0;
+      }
+    });
+  }
+  if (copyNewsLinkBtn) {
+    copyNewsLinkBtn.addEventListener("click", async () => {
+      const currentItem = activeNewsList[currentNewsIndex];
+      if (!currentItem) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?news=${encodeURIComponent(currentItem.id)}`;
+      if (copyNewsTimer) clearTimeout(copyNewsTimer);
+      try {
+        await copyTextWithFallback(shareUrl);
+        copyNewsLinkBtn.textContent = "✓ 已复制链接";
+      } catch {
+        copyNewsLinkBtn.textContent = "请手动复制链接";
+      }
+      copyNewsTimer = setTimeout(() => {
+        copyNewsLinkBtn.textContent = "复制新闻链接";
+      }, 2200);
+    });
+  }
+  if (newsModalCta) {
+    newsModalCta.addEventListener("click", () => {
+      const currentItem = activeNewsList[currentNewsIndex];
+      closeNewsModal();
+      const noteInput = document.getElementById("consultNote");
+      if (noteInput && currentItem) {
+        noteInput.value = `关于新闻《${currentItem.title}》的咨询：`;
+      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  // Auto-open news modal when visited with ?news=ID
+  const urlNewsParam = new URLSearchParams(window.location.search).get("news");
+  if (urlNewsParam) {
+    const matchedNews = data.news.find((item) => item.id === urlNewsParam);
+    if (matchedNews) {
+      openNewsModal(matchedNews, data.news.slice());
+      setTimeout(() => {
+        document.getElementById("news")?.scrollIntoView({ behavior: "smooth" });
+      }, 180);
+    }
+  }
+
+  // Global Escape key handler for drawer & all modals
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       setDrawerState(false);
+      setQrWidgetOpen(false);
       closeJadeModal();
       closeArticleModal();
+      closeNewsModal();
     }
   });
 
